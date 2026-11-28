@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PC.CLI/PC.CLI.csproj" />
+  </Folder>
+</Solution>
