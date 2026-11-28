@@ -7,7 +7,10 @@
 
 # Working In Progress
 > [!NOTE]
-> Currently Only Made For PHN16S-71
+> Currently Only Made For PHN16S-71 <br>
+> 
+> FROM DEV:<br>
+> Im Still New In C# Dotnet This Is My First Project So There Might Be Juncky Code There
 
 # Current Progress
 Project Starting [See](Todo.md) For More Info.
