@@ -1,18 +1,21 @@
 # Todo
 ## First Half
 - [x] Check OpenRGB Availability
-- [ ] Check OpenRGB Port
+- [x] Check OpenRGB Port
 - [ ] Check OpenRGB TCP Connection
 - [ ] Check OpenRGB SDK & Protocol Version
 
 # Progress Statues
 1. OpenRGB Availability
-    The OpenRGB Is Available Started By ```AcerLightingService``` And Likely Is Use To Control The RGB, Though Is It Available Across All Predator Series Or Just Some Still Unknown.
+
+
+   The OpenRGB Is Available Started By ```AcerLightingService``` And Likely Is Use To Control The RGB, Though Is It Available Across All Predator Series Or Just Some Still Unknown.
+
    Detail:
    Command For Checking OpenRGB Appereance
    > ```Get-Process openrgb```
 
-   And Resulting
+   And Resulting:
    ```
    NPM(K)    PM(M)      WS(M)     CPU(s)      Id  SI ProcessName
    ------    -----      -----     ------      --  -- -----------
@@ -27,7 +30,7 @@
     >     @{Name="LaunchedBy";Expression={(Get-Process -Id $_.ParentProcessId -ErrorAction SilentlyContinue).Name}},
     >     @{Name="Owner";Expression={($_ | Invoke-CimMethod -MethodName GetOwner).User}},
     >     CreationDate | Format-List
-   Resulting
+   Resulting:
    ```
     ProcessId      : 15512
     Name           : OpenRGB.exe
@@ -36,4 +39,19 @@
     LaunchedBy     : AcerLightingService
     Owner          :
     CreationDate   : 28/11/2026 20:55:19
+   ```
+
+3. OpenRGB Port
+
+   OpenRGB In This Case Use Default ``6742`` Ports And Likely Use TCP Connection.
+
+   Detail: Command For Port Checking
+   > ``get-nettcpconnection -owningprocess 15512``
+   
+   Resulting:
+   ```
+   LocalAddress                        LocalPort RemoteAddress                       RemotePort State       AppliedSetting
+    ------------                        --------- -------------                       ---------- -----       --------------
+    127.0.0.1                           6742      127.0.0.1                           60481      Established Internet
+    0.0.0.0                             6742      0.0.0.0                             0          Listen
    ```
