@@ -68,3 +68,14 @@
    ==== Testing TCP Connection ====
    Success Connecting To 127.0.0.1:6742
    ```
+
+4. OpenRGB SDK Procotol Version
+   After Some Tinkering, I Found On ``https://github.com/CalcProgrammer1/OpenRGB/blob/master/Documentation/OpenRGBSDK.md`` That There Are Specific Header For OpenRGB And That is 16 Byte Of Data
+   | Size | Format       | Name        | Description         |
+   | ---- | ------------ | ----------- | ------------------- |
+   | 4    | char[4]      | pkt_magic   | Magic value, "ORGB" |
+   | 4    | unsigned int | pkt_dev_id  | Device ID           |
+   | 4    | unsigned int | pkt_id      | Packet ID           |
+   | 4    | unsigned int | pkt_size    | Packet Size         |
+
+   Its My First Time Using TCP/IP, I Found That I Need To Use Buffer And BinaryPrimitive To Change Humman Text To Native "Computer Text", The Documentation Say Size Is 4 So Im Assuming i Need 32 Bit One.

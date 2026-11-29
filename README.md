@@ -13,7 +13,7 @@
 > Im Still New In C# Dotnet This Is My First Project So There Might Be Juncky Code There
 
 # Current Progress
-Project Starting [See](Todo.md) For More Info.
+Project Starting [See](DevLog.md) For More Info.
 > [!IMPORTANT]
 > Checking OpenRGB Availability
 
