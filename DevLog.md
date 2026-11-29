@@ -1,9 +1,9 @@
 # Todo
-## First Half
+## First Half[The Testing]
 - [x] Check OpenRGB Availability
 - [x] Check OpenRGB Port
 - [x] Check OpenRGB TCP Connection
-- [ ] Check OpenRGB Protocol Version
+- [x] Check OpenRGB Protocol Version
 - [ ] Check OpenRGB SDK
 - [ ] Testing SDK
 
@@ -80,4 +80,14 @@
 
    Its My First Time Using TCP/IP, I Found That I Need To Use Buffer And BinaryPrimitive To Change Humman Text To Native "Computer Text", The Documentation Say Size Is 4 So Im Assuming I Need 32 Bit One.
    According To [DotNet Docs](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.binary.binaryprimitives?view=net-11.0), I Can Use ``WriteInt32LittleEndian(Span<Byte>, Int32)`` For It.
-   For SDK Protocol Version The [Docs](https://github.com/CalcProgrammer1/OpenRGB/blob/master/Documentation/OpenRGBSDK.md) Also Mention That The Response Will 4 Byte Long of UnasignInt 
+   For SDK Protocol Version The [Docs](https://github.com/CalcProgrammer1/OpenRGB/blob/master/Documentation/OpenRGBSDK.md) ~Also Mention That The Response Will 4 Byte Long of UnasignInt~ Turns Out The Server Did Response 4 Byte Of Data But Also 16 Byte Of Header SO It Should Be 20 Byte Of Buffer.
+   After Updating The [PC.CLI.OpenRGBTest](/src/PC.CLI/OpenRGBTest.cs) Its Show:
+   ```
+   > dotnet run
+   ========= Testing Begin ========
+   ==== Testing TCP Connection ====
+   Success Connecting To 127.0.0.1:6742
+   ===== Protocols HandShake =====
+   Protocols Version: 3
+   ```
+   Which Mean We Need To Use SDK Version 3 And Prove That The TCP Is Use For SDK Handshake.

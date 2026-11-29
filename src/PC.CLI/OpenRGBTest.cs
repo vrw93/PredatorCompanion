@@ -49,7 +49,7 @@ public class OpenRGBTest
 
     private void ProtocolsHandshake()
     {
-        byte[] Header = new byte[16];
+        byte[] Header = new byte[20];
 
         if (stream is null)
             throw new ArgumentNullException("Stream Is Null FIXIT");
@@ -57,13 +57,16 @@ public class OpenRGBTest
         Encoding.ASCII.GetBytes("ORGB", Header.AsSpan(0, 4));
         BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(4, 4), 0);
         BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(8, 4), 40);
-        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(12, 4), Header.Length);
+        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(12, 4), 4); //Its Was Payload Size All Along
+        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(16, 4), 4); //Payload
 
         stream.Write(Header, 0, Header.Length);
 
-        //According To Docs The Server Should Response 4 Byte
-        byte[] responseBuffer = new byte[4];
+        //Turn Out Server Did Reply With 4 Byte Of Response But Also 16 Btye Header
+        byte[] responseBuffer = new byte[20];
         stream.ReadExactly(responseBuffer);
-        Console.WriteLine(responseBuffer); //Testing Only
+
+        uint response = BinaryPrimitives.ReadUInt32LittleEndian(responseBuffer.AsSpan(16, 4));
+        Console.WriteLine($"Protocols Version: {response}");
     }
 }
