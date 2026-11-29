@@ -3,7 +3,9 @@
 - [x] Check OpenRGB Availability
 - [x] Check OpenRGB Port
 - [x] Check OpenRGB TCP Connection
-- [ ] Check OpenRGB SDK & Protocol Version
+- [ ] Check OpenRGB Protocol Version
+- [ ] Check OpenRGB SDK
+- [ ] Testing SDK
 
 # Progress Statues
 1. OpenRGB Availability
