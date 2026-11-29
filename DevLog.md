@@ -100,6 +100,7 @@ May Some Information Not Work/Different To Other Predator Version
    ```
    Which Mean We Need To Use SDK Version 3 And Prove That The TCP Is Use For SDK Handshake.
 5. OpenRGB Server SDK Is Available And Accessed By localhost:6742 Or *:60481 For Remote.
+
    > [!NOTE]
    > On My Particular Predators PHN16S-71 It Used OpenRGB Protocol 3 Which Might Different To Other Predator Series
 
@@ -107,6 +108,11 @@ May Some Information Not Work/Different To Other Predator Version
 ## Second Half
 1. Getting Device Count
    From Here Things Get Easier Because TCP Connection Is Just Like Checking The Protocol Version The Difference Is The `Packet Id` Is Now `0`
+   ```
+   ====== Device Detail Info ======
+   Device Count: 3
+   ```
+   From That We Got 3 Device My Prediction Is Keyboar, Back Logo, And Mode Key.
 
 2. Getting Device Data
    Here Things Might Be Little Complicated
