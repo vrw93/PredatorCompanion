@@ -1,20 +1,28 @@
-# Todo
-## First Half[The Testing]
+# Development Log
+May Some Information Not Work/Different To Other Predator Version
+> [!WARNING]
+> Test Only Concluded To PHN16S-71
+
+## First Half[The OpenRGB SDK Dicovery]
 - [x] Check OpenRGB Availability
 - [x] Check OpenRGB Port
 - [x] Check OpenRGB TCP Connection
 - [x] Check OpenRGB Protocol Version
-- [ ] Check OpenRGB SDK
-- [ ] Testing SDK
+- [x] Check OpenRGB SDK
+## Second Half[The SDK Testing]
+- [x] Get Device/Controller Count
+- [ ] Get Device/Controller Data
+- [ ] Try To Change The RGB Color(Might Need To See How Acer Implemented It)
 
 # Progress Statues
+---
+## First Half
 1. OpenRGB Availability
 
 
    The OpenRGB Is Available Started By ```AcerLightingService``` And Likely Is Use To Control The RGB, Though Is It Available Across All Predator Series Or Just Some Still Unknown.
 
-   Detail:
-   Command For Checking OpenRGB Appereance
+   Detail: Command For Checking OpenRGB Appereance
    > ```Get-Process openrgb```
 
    And Resulting:
@@ -91,3 +99,14 @@
    Protocols Version: 3
    ```
    Which Mean We Need To Use SDK Version 3 And Prove That The TCP Is Use For SDK Handshake.
+5. OpenRGB Server SDK Is Available And Accessed By localhost:6742 Or *:60481 For Remote.
+   > [!NOTE]
+   > On My Particular Predators PHN16S-71 It Used OpenRGB Protocol 3 Which Might Different To Other Predator Series
+
+---
+## Second Half
+1. Getting Device Count
+   From Here Things Get Easier Because TCP Connection Is Just Like Checking The Protocol Version The Difference Is The `Packet Id` Is Now `0`
+
+2. Getting Device Data
+   Here Things Might Be Little Complicated
