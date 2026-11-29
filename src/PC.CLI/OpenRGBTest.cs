@@ -1,4 +1,6 @@
-﻿using System.Net.Sockets;
+﻿using System.Buffers.Binary;
+using System.Net.Sockets;
+using System.Text;
 
 namespace PC.CLI;
 
@@ -14,6 +16,9 @@ public class OpenRGBTest
         {
             Console.WriteLine("==== Testing TCP Connection ====");
             TCPConnectionTest();
+
+            Console.WriteLine("===== Protocols HandShake =====");
+            ProtocolsHandshake();
         }catch(Exception e)
         {
             Console.WriteLine("===== Test Failed =====");
@@ -40,5 +45,25 @@ public class OpenRGBTest
         {
             Console.WriteLine($"Failed Connecting To {host}:{port} -> {e.Message}");
         }
+    }
+
+    private void ProtocolsHandshake()
+    {
+        byte[] Header = new byte[16];
+
+        if (stream is null)
+            throw new ArgumentNullException("Stream Is Null FIXIT");
+
+        Encoding.ASCII.GetBytes("ORGB", Header.AsSpan(0, 4));
+        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(4, 4), 0);
+        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(8, 4), 40);
+        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(12, 4), Header.Length);
+
+        stream.Write(Header, 0, Header.Length);
+
+        //According To Docs The Server Should Response 4 Byte
+        byte[] responseBuffer = new byte[4];
+        stream.ReadExactly(responseBuffer);
+        Console.WriteLine(responseBuffer); //Testing Only
     }
 }

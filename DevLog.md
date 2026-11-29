@@ -79,4 +79,5 @@
    | 4    | unsigned int | pkt_size    | Packet Size         |
 
    Its My First Time Using TCP/IP, I Found That I Need To Use Buffer And BinaryPrimitive To Change Humman Text To Native "Computer Text", The Documentation Say Size Is 4 So Im Assuming I Need 32 Bit One.
-   According To [DotNet Docs](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.binary.binaryprimitives?view=net-11.0), I Can Use ``WriteInt32LittleEndian(Span<Byte>, Int32)`` For It
+   According To [DotNet Docs](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.binary.binaryprimitives?view=net-11.0), I Can Use ``WriteInt32LittleEndian(Span<Byte>, Int32)`` For It.
+   For SDK Protocol Version The [Docs](https://github.com/CalcProgrammer1/OpenRGB/blob/master/Documentation/OpenRGBSDK.md) Also Mention That The Response Will 4 Byte Long of UnasignInt 
