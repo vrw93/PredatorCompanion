@@ -2,7 +2,7 @@
 ## First Half
 - [x] Check OpenRGB Availability
 - [x] Check OpenRGB Port
-- [ ] Check OpenRGB TCP Connection
+- [x] Check OpenRGB TCP Connection
 - [ ] Check OpenRGB SDK & Protocol Version
 
 # Progress Statues
@@ -41,7 +41,7 @@
     CreationDate   : 28/11/2026 20:55:19
    ```
 
-3. OpenRGB Port
+2. OpenRGB Port
 
    OpenRGB In This Case Use Default ``6742`` Ports And Likely Use TCP Connection.
 
@@ -54,4 +54,15 @@
     ------------                        --------- -------------                       ---------- -----       --------------
     127.0.0.1                           6742      127.0.0.1                           60481      Established Internet
     0.0.0.0                             6742      0.0.0.0                             0          Listen
+   ```
+
+3. OpenRGB TCP Connection
+   
+   OpenRGB Had Open Port ``6742`` And Indeed Use For SDK Connection The Test On ``PC.CLI.OpenRGBTest`` Show.
+
+   ```
+   dotnet run
+   ========= Testing Begin ========
+   ==== Testing TCP Connection ====
+   Success Connecting To 127.0.0.1:6742
    ```
