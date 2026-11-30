@@ -101,8 +101,8 @@ May Some Information Not Work/Different To Other Predator Version
    Which Mean We Need To Use SDK Version 3 And Prove That The TCP Is Use For SDK Handshake.
 5. OpenRGB Server SDK Is Available And Accessed By localhost:6742 Or *:60481 For Remote.
 
-   > [!NOTE]
-   > On My Particular Predators PHN16S-71 It Used OpenRGB Protocol 3 Which Might Different To Other Predator Series
+> [!NOTE]
+> On My Particular Predators PHN16S-71 It Used OpenRGB Protocol 3 Which Might Different To Other Predator Series
 
 ---
 ## Second Half
