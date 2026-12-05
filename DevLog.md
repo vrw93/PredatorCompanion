@@ -115,4 +115,4 @@ May Some Information Not Work/Different To Other Predator Version
    From That We Got 3 Device My Prediction Is Keyboar, Back Logo, And Mode Key.
 
 2. Getting Device Data
-   Here Things Might Be Little Complicated
+   Here Things Might Be Little Complicated.

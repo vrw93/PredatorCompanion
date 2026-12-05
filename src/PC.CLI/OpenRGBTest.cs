@@ -48,10 +48,13 @@ public class OpenRGBTest
         catch(Exception e)
         {
             Console.WriteLine($"Failed Connecting To {host}:{port} -> {e.Message}");
+            //Just In Case
+            stream?.Close();
+            tcpClient?.Close();
         }
     }
 
-    private void SendPacket(int deviceId, int packetId)
+    private void SendPacket(int deviceId, int packetId, int payload = 4)
     {
         byte[] Header = new byte[20];
 
@@ -62,7 +65,7 @@ public class OpenRGBTest
         BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(4, 4), deviceId);
         BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(8, 4), packetId);
         BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(12, 4), 4); //Its Was Payload Size All Along
-        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(16, 4), 4); //Payload
+        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(16, 4), payload); //Payload
 
         stream.Write(Header, 0, Header.Length);
     }
@@ -89,11 +92,107 @@ public class OpenRGBTest
 
         SendPacket(0, 0);
 
-        //Turn Out Server Did Reply With 4 Byte Of Response But Also 16 Btye Header
         byte[] responseBuffer = new byte[20];
         stream.ReadExactly(responseBuffer);
 
-        uint response = BinaryPrimitives.ReadUInt32LittleEndian(responseBuffer.AsSpan(16, 4));
-        Console.WriteLine($"Device Count: {response}");
+        uint deviceCount = BinaryPrimitives.ReadUInt32LittleEndian(responseBuffer.AsSpan(16, 4));
+        Console.WriteLine($"Device Count: {deviceCount}");
+
+        //See Detail Data
+        for(int i=0; i < deviceCount; i++)
+        {
+            Console.WriteLine($"\n====== Reading Device {i} ========");
+            SendPacket(i, 1, 3);
+            byte[] header = new byte[16];
+            stream.ReadExactly(header);
+
+            int dataSize = BinaryPrimitives.ReadInt32LittleEndian(header.AsSpan(12, 4));
+            byte[] Data = new byte[dataSize];
+            stream.ReadExactly(Data);
+
+            readDeviceData(Data);
+        }
+    }
+
+    private void readDeviceData(byte[] Data)
+    {
+        int currentIndex;
+
+        int deviceType = BinaryPrimitives.ReadInt32LittleEndian(Data.AsSpan(4, 4));
+        Console.WriteLine($"Device Type: {deviceType}");
+
+        short nameLen = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(8, 2));
+
+        string name = Encoding.ASCII.GetString(Data.AsSpan(10, nameLen));
+        Console.WriteLine($"Name : {name}");
+
+        currentIndex = 10 + nameLen;
+        short vendorLen = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+
+        currentIndex = currentIndex += 2;
+        string vendor = Encoding.ASCII.GetString(Data.AsSpan(currentIndex, vendorLen));
+        Console.WriteLine($"Vendor : {vendor}");
+
+        currentIndex = currentIndex + vendorLen;
+        short desLen = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+
+        currentIndex = currentIndex += 2;
+        string des = Encoding.ASCII.GetString(Data.AsSpan(currentIndex, desLen));
+        Console.WriteLine($"Description : {des}");
+
+        //Mess? I Known But Work
+        currentIndex = currentIndex + desLen;
+        short verLen = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+
+        currentIndex = currentIndex + 2 + verLen;
+        short serLen = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+
+        currentIndex = currentIndex + 2 + serLen;
+        short locLen = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+
+        currentIndex = currentIndex + 2 + locLen;
+        short modNum = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+        Console.WriteLine($"Number Of Mode: {modNum}");
+
+        currentIndex = currentIndex += 2;
+        int activeMod = BinaryPrimitives.ReadInt32LittleEndian(Data.AsSpan(currentIndex, 4));
+        Console.WriteLine($"Active Mode : {activeMod}");
+        currentIndex += 4;
+
+        //Modes
+        Console.WriteLine("============= Modes ================");
+        for (int i = 0; i < modNum; i++)
+        {
+            Console.WriteLine($"==== Mode {i} ====");
+            short modLen = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+            currentIndex += 2;
+            string modName = Encoding.ASCII.GetString(Data.AsSpan(currentIndex, modLen));
+            Console.WriteLine($"Mode Name : {modName}");
+
+            currentIndex += modLen;
+            currentIndex += 48; //Skiping Unecesary Fields
+
+            short numColor = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+            Console.WriteLine($"NumColor:{numColor}");
+            currentIndex += 2;
+
+            if (numColor == 0)//Skiping 0 Color Number
+            {
+                Console.WriteLine($"Skiping 0 Color Mode Current Pointer -> {currentIndex}");
+                continue;
+            }
+
+            //Idk What RGBColor[mode_colors] Means So Lets Guess
+            //Is It Mean A 4 Byte Long For Each RGB Value? Like [2,2,0]?
+            //Or Maybe 3 Btye Of Color Data And 1 Empty Btye
+            for(int a = 0; a < numColor; a++)
+            {
+                byte r = Data[currentIndex];
+                byte g = Data[currentIndex + 1];
+                byte b = Data[currentIndex + 2];
+                currentIndex += 4;
+                Console.WriteLine($"Color: {r}, {g}, {b}");
+            }
+        }
     }
 }
