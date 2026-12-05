@@ -116,3 +116,125 @@ May Some Information Not Work/Different To Other Predator Version
 
 2. Getting Device Data
    Here Things Might Be Little Complicated.
+   - Getting Device Meta Data & Modes
+     After Some Tinkering With C# And OpenRGB SDK I Found Some Good Information. [Click To See The Code](/src/PC.CLI/OpenRGBTest.cs).
+     ```
+      dotnet run
+      ========= Testing Begin ========
+      ==== Testing TCP Connection ====
+      Success Connecting To 127.0.0.1:6742
+      ===== Protocols HandShake ======
+      Protocols Version: 3
+      ====== Device Detail Info ======
+      Device Count: 3
+      
+      ====== Reading Device 0 ========
+      Device Type: 5
+      Name : AcerHIDKeyboard Device
+      Vendor : acer
+      Description : acer HID Keyboard Device
+      Number Of Mode: 10
+      Active Mode : 5
+      ============= Modes ================
+      ==== Mode 0 ====
+      Mode Name : Direct
+      NumColor:0
+      Skiping 0 Color Mode Current Pointer -> 141
+      ==== Mode 1 ====
+      Mode Name : STATIC
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 2 ====
+      Mode Name : BREATHING
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 3 ====
+      Mode Name : NEON
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 4 ====
+      Mode Name : OPMODE
+      NumColor:1
+      Color: 0, 174, 199
+      ==== Mode 5 ====
+      Mode Name : WAVE
+      NumColor:1
+      Color: 0, 174, 199
+      ==== Mode 6 ====
+      Mode Name : SHIFTING
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 7 ====
+      Mode Name : ZOOM
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 8 ====
+      Mode Name : METEOR
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 9 ====
+      Mode Name : TWINKLING
+      NumColor:1
+      Color: 0, 0, 0
+      
+      ====== Reading Device 1 ========
+      Device Type: 11
+      Name : AcerHIDModeKeyLED Device
+      Vendor : acer
+      Description : acer HID Mode Key LED Device
+      Number Of Mode: 5
+      Active Mode : 4
+      ============= Modes ================
+      ==== Mode 0 ====
+      Mode Name : Direct
+      NumColor:0
+      Skiping 0 Color Mode Current Pointer -> 147
+      ==== Mode 1 ====
+      Mode Name : STATIC
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 2 ====
+      Mode Name : BREATHING
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 3 ====
+      Mode Name : NEON
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 4 ====
+      Mode Name : OPMODE
+      NumColor:1
+      Color: 0, 174, 199
+      
+      ====== Reading Device 2 ========
+      Device Type: 11
+      Name : AcerHIDCoverLogoLED Device
+      Vendor : acer
+      Description : acer HID Cover Logo LED Device
+      Number Of Mode: 5
+      Active Mode : 3
+      ============= Modes ================
+      ==== Mode 0 ====
+      Mode Name : Direct
+      NumColor:0
+      Skiping 0 Color Mode Current Pointer -> 151
+      ==== Mode 1 ====
+      Mode Name : STATIC
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 2 ====
+      Mode Name : BREATHING
+      NumColor:1
+      Color: 0, 0, 0
+      ==== Mode 3 ====
+      Mode Name : NEON
+      NumColor:1
+      Color: 100, 63, 255
+      ==== Mode 4 ====
+      Mode Name : OPMODE
+      NumColor:1
+      Color: 0, 174, 199
+     ```
+     That Mean My Prediction Are Correct Also Found Factory Preset Animation But The Most Important One Is Direct Mode. Direct Mode Is Use To Control The Value Of Color For Each Led Indiviually WIthout Relying On Pre-made Animation.
+   - Getting Zone & Leds
+     WIP 
