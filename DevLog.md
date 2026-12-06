@@ -345,7 +345,7 @@ May Some Information Not Work/Different To Other Predator Version
    ```
    The Result Is Great The Color On Keyboard And Cover Is Changeable But Mode Key Is Not, Still Unkown Why. [See The Code](/src/PC.CLI/OpenRGBTest.cs).
 
-<a name="OpenRGB-Anim">
+<a name="OpenRGB-Anim"></a>
 4. Animation
    After Some Testing The Pooling Rate[Update Rate] Is Max At 200ms More Than That Then OpenRGB Server Make Something Weird. Moreover On Some Scenario PredatorSense Is Interupting The Direct Mode And Change It Something Else, We Need To Somehow Limit PredatorSense. [See The Code](/src/PC.CLI/OpenRGBTest.cs).
    ```C#
