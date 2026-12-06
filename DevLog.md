@@ -13,7 +13,7 @@ May Some Information Not Work/Different To Other Predator Version
 - [x] [Get Device/Controller Count](#OpenRGB-DCount)
 - [x] [Get Device/Controller Data](#OpenRGB-DData)
 - [x] [Try To Change The RGB Color](#OpenRGB-CColor)
-- [ ] Test Simple Animation
+- [x] [Test Simple Animation](#OpenRGB-Anim)
 ## Third Half[The Core]
 - [ ] Build Core Program
 - [ ] Make Send Packet Helper
