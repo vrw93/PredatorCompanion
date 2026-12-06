@@ -11,21 +11,21 @@ public class OpenRGBTest
 
     public void StartTest()
     {
-        Console.WriteLine("========= Testing Begin ========");
+        Console.WriteLine("========== Testing Begin =========");
         try
         {
-            Console.WriteLine("==== Testing TCP Connection ====");
+            Console.WriteLine("===== Testing TCP Connection =====");
             TCPConnectionTest();
 
-            Console.WriteLine("===== Protocols HandShake ======");
+            Console.WriteLine("====== Protocols HandShake =======");
             ProtocolsHandshake();
 
-            Console.WriteLine("====== Device Detail Info ======");
+            Console.WriteLine("======= Device Detail Info =======");
             GetDeviceDetail();
         }
         catch(Exception e)
         {
-            Console.WriteLine("===== Test Failed =====");
+            Console.WriteLine("====== Test Failed ======");
             Console.WriteLine(e.Message);
         }
     }
@@ -101,7 +101,9 @@ public class OpenRGBTest
         //See Detail Data
         for(int i=0; i < deviceCount; i++)
         {
-            Console.WriteLine($"\n====== Reading Device {i} ========");
+            Console.WriteLine($"\n==================================");
+            Console.WriteLine($"======= Reading Device {i} =========");
+            Console.WriteLine($"==================================");
             SendPacket(i, 1, 3);
             byte[] header = new byte[16];
             stream.ReadExactly(header);
@@ -160,7 +162,7 @@ public class OpenRGBTest
         currentIndex += 4;
 
         //Modes
-        Console.WriteLine("============= Modes ================");
+        Console.WriteLine("============ Modes =============");
         for (int i = 0; i < modNum; i++)
         {
             Console.WriteLine($"==== Mode {i} ====");
@@ -193,6 +195,59 @@ public class OpenRGBTest
                 currentIndex += 4;
                 Console.WriteLine($"Color: {r}, {g}, {b}");
             }
+        }
+
+        //Zones
+        Console.WriteLine("============= Zones =============");
+        short numZone = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+        Console.WriteLine($"Total Zone: {numZone}");
+        currentIndex += 2;
+
+        //If You Want TO Use This Code Make Sure To Add Loop
+        //Because My Model Had Only 1 Zone I Skip The Loop
+        short zoneNameLen = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+        currentIndex += 2;
+
+        string zoneName = Encoding.ASCII.GetString(Data.AsSpan(currentIndex, zoneNameLen));
+        currentIndex += zoneNameLen;
+        Console.WriteLine($"Name: {zoneName}");
+
+        int zoneTypeVal = BinaryPrimitives.ReadInt32LittleEndian(Data.AsSpan(currentIndex, 4));
+        currentIndex += 4;
+        Console.WriteLine($"Type : {zoneTypeVal}");
+
+        int zoneLedMin = BinaryPrimitives.ReadInt32LittleEndian(Data.AsSpan(currentIndex, 4));
+        currentIndex += 4;
+        Console.WriteLine($"Led Min : {zoneLedMin}");
+
+        int zoneLedMax = BinaryPrimitives.ReadInt32LittleEndian(Data.AsSpan(currentIndex, 4));
+        currentIndex += 4;
+        Console.WriteLine($"Led Max : {zoneLedMax}");
+
+        int zoneLedCount = BinaryPrimitives.ReadInt32LittleEndian(Data.AsSpan(currentIndex, 4));
+        currentIndex += 4;
+        Console.WriteLine($"Led Count : {zoneLedCount}");
+
+        short zoneMatrix = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+        currentIndex += 2;
+        Console.WriteLine($"Matrix : {zoneMatrix}"); //Skiping Matrix Because There Are None
+
+        //Leds
+        Console.WriteLine("=============== Leds =============");
+
+        short ledCount = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+        currentIndex += 2;
+        Console.WriteLine($"Total Leds: {ledCount}");
+
+        for(int i = 0; i < ledCount; i++)
+        {
+            short ledNameLen = BinaryPrimitives.ReadInt16LittleEndian(Data.AsSpan(currentIndex, 2));
+            currentIndex += 2;
+
+            string LedName = Encoding.ASCII.GetString(Data.AsSpan(currentIndex, ledNameLen));
+            currentIndex += ledNameLen;
+            Console.WriteLine($"Name: {LedName}");
+            currentIndex += 4; //Skiping Led Value
         }
     }
 }

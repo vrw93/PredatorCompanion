@@ -237,4 +237,47 @@ May Some Information Not Work/Different To Other Predator Version
      ```
      That Mean My Prediction Are Correct Also Found Factory Preset Animation But The Most Important One Is Direct Mode. Direct Mode Is Use To Control The Value Of Color For Each Led Indiviually WIthout Relying On Pre-made Animation.
    - Getting Zone & Leds
-     WIP 
+      After Tinkering Around I Found That The 4 Zone Keyboard Is Only 1 Zone But 4 Leds, [Click To See The Code](/src/PC.CLI/OpenRGBTest.cs).
+      ```
+      ============= Zones =============
+      Total Zone: 1
+      Name: Keyboard Backlight zone
+      Type : 1
+      Led Min : 4
+      Led Max : 4
+      Led Count : 4
+      Matrix : 0
+      =============== Leds =============
+      Total Leds: 4
+      Name: Keyboard Backlight zone 1
+      Name: Keyboard Backlight zone 2
+      Name: Keyboard Backlight zone 3
+      Name: Keyboard Backlight zone 4
+      ```
+      And Other Only Had 1 Zone 1 Led
+      ```
+      ============= Zones =============
+      Total Zone: 1
+      Name: Cover Logo LED
+      Type : 0
+      Led Min : 1
+      Led Max : 1
+      Led Count : 1
+      Matrix : 0
+      =============== Leds =============
+      Total Leds: 1
+      Name: Cover Logo LED 1
+      ```
+      ```
+      ============= Zones =============
+      Total Zone: 1
+      Name: Mode Key LED
+      Type : 0
+      Led Min : 1
+      Led Max : 1
+      Led Count : 1
+      Matrix : 0
+      =============== Leds =============
+      Total Leds: 1
+      Name: Mode Key LED 1
+      ```
