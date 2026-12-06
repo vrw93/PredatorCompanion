@@ -3,7 +3,7 @@ May Some Information Not Work/Different To Other Predator Version
 > [!WARNING]
 > Test Only Concluded To PHN16S-71
 
-## First Half[The OpenRGB SDK Dicovery]
+## First Half[The OpenRGB SDK Discovery]
 - [x] [Check OpenRGB Availability](#OpenRGB-Avail)
 - [x] [Check OpenRGB Port](#OpenRGB-Port)
 - [x] [Check OpenRGB TCP Connection](#OpenRGB-TCPConnect)
@@ -20,7 +20,7 @@ May Some Information Not Work/Different To Other Predator Version
 - [ ] Make Simple RGB Engine
 - [ ] Make Simple Interface Using CLI
 - [ ] Make Custom RGB Animation
-## Forth Half[The UI]
+## Fourth Half[The UI]
 - [ ] Make GUI
 
 # Progress Statues
