@@ -148,7 +148,61 @@ public class OpenRGBTest
 
         SendPacket(_deviceId, 1050, payload2);
 
-        
+        Thread.Sleep(2000);
+
+        //Animation
+        Console.WriteLine("==== Testing Simple Led Animation ====");
+
+        int multipler = 0;
+        for(int i = 0; i < 50; i++)
+        {
+            byte[] payload3 = new byte[22];
+            BinaryPrimitives.WriteInt32LittleEndian(payload3.AsSpan(0, 4), payload3.Length);
+            BinaryPrimitives.WriteInt16LittleEndian(payload3.AsSpan(4, 2), 4);
+
+            int _offset = 6;
+            for(int a = 0; a < 4; a++)
+            {
+                payload3[_offset] = 0;
+                payload3[_offset + 1] = 0;
+                payload3[_offset + 2] = 0;
+                _offset += 4;
+            }
+
+            if (multipler > 3)
+                multipler = 0;
+
+            int colorOffset = 6 + (4 * multipler);
+
+            if (colorOffset > 18)
+                colorOffset = 6;
+
+            payload3[colorOffset] = 255;
+            payload3[colorOffset + 2] = 255;
+
+            SendPacket(_deviceId, 1050, payload3);
+            Console.WriteLine($"Color Offset: {colorOffset}");
+            Console.WriteLine($"Multipler: {multipler}");
+            multipler++;
+
+            Thread.Sleep(200);
+        }
+
+        byte[] payload4 = new byte[22];
+        BinaryPrimitives.WriteInt32LittleEndian(payload4.AsSpan(0, 4), payload4.Length);
+        BinaryPrimitives.WriteInt16LittleEndian(payload4.AsSpan(4, 2), 4);
+
+        int offset = 6;
+
+        for(int i = 0; i < 4; i++)
+        {
+            payload4[offset] = 255;
+            payload4[offset + 2] = 255;
+            offset += 4;
+        }
+
+        SendPacket(_deviceId, 1050, payload4);
+
     }
 
     private void ProtocolsHandshake()
