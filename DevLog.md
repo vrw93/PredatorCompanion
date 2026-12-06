@@ -4,20 +4,21 @@ May Some Information Not Work/Different To Other Predator Version
 > Test Only Concluded To PHN16S-71
 
 ## First Half[The OpenRGB SDK Dicovery]
-- [x] Check OpenRGB Availability
-- [x] Check OpenRGB Port
-- [x] Check OpenRGB TCP Connection
-- [x] Check OpenRGB Protocol Version
-- [x] Check OpenRGB SDK
+- [x] [Check OpenRGB Availability](#OpenRGB-Avail)
+- [x] [Check OpenRGB Port](#OpenRGB-Port)
+- [x] [Check OpenRGB TCP Connection](#OpenRGB-TCPConnect)
+- [x] [Check OpenRGB Protocol Version](#OpenRGB-SDKVer)
+- [x] [Check OpenRGB SDK](#OpenRGB-SDK)
 ## Second Half[The SDK Testing]
-- [x] Get Device/Controller Count
-- [x] Get Device/Controller Data
-- [x] Try To Change The RGB Color
+- [x] [Get Device/Controller Count](#OpenRGB-DCount)
+- [x] [Get Device/Controller Data](#OpenRGB-DData)
+- [x] [Try To Change The RGB Color](#OpenRGB-CColor)
 - [ ] Test Simple Animation
 
 # Progress Statues
 ---
 ## First Half
+<a name="OpenRGB-Avail"></a>
 1. OpenRGB Availability
 
 
@@ -52,12 +53,13 @@ May Some Information Not Work/Different To Other Predator Version
     CreationDate   : 28/11/2026 20:55:19
    ```
 
+<a name="OpenRGB-Port"></a>
 2. OpenRGB Port
 
-   OpenRGB In This Case Use Default ``6742`` Ports And Likely Use TCP Connection.
+   OpenRGB In This Case Use Default `6742` Ports And Likely Use TCP Connection.
 
    Detail: Command For Port Checking
-   > ``get-nettcpconnection -owningprocess 15512``
+   > `get-nettcpconnection -owningprocess 15512`
    
    Resulting:
    ```
@@ -67,9 +69,10 @@ May Some Information Not Work/Different To Other Predator Version
     0.0.0.0                             6742      0.0.0.0                             0          Listen
    ```
 
+<a name="OpenRGB-TCPConnect"></a>
 3. OpenRGB TCP Connection
    
-   OpenRGB Had Open Port ``6742`` And Indeed Use For SDK Connection The Test On [PC.CLI.OpenRGBTest](/src/PC.CLI/OpenRGBTest.cs) Show.
+   OpenRGB Had Open Port `6742` And Indeed Use For SDK Connection The Test On [PC.CLI.OpenRGBTest](/src/PC.CLI/OpenRGBTest.cs) Show.
 
    ```
    dotnet run
@@ -78,6 +81,7 @@ May Some Information Not Work/Different To Other Predator Version
    Success Connecting To 127.0.0.1:6742
    ```
 
+<a name="OpenRGB-SDKVer"></a>
 4. OpenRGB SDK Procotol Version
    After Some Tinkering, I Found On [Docs](https://github.com/CalcProgrammer1/OpenRGB/blob/master/Documentation/OpenRGBSDK.md) That There Are Specific Header For OpenRGB And That is 16 Byte Of Data
    | Size | Format       | Name        | Description         |
@@ -100,6 +104,7 @@ May Some Information Not Work/Different To Other Predator Version
    Protocols Version: 3
    ```
    Which Mean We Need To Use SDK Version 3 And Prove That The TCP Is Use For SDK Handshake.
+<a name="OpenRGB-SDK"></a>
 5. OpenRGB Server SDK Is Available And Accessed By localhost:6742 Or *:60481 For Remote.
 
 > [!NOTE]
@@ -107,6 +112,7 @@ May Some Information Not Work/Different To Other Predator Version
 
 ---
 ## Second Half
+<a name="OpenRGB-DCount"></a>
 1. Getting Device Count
    From Here Things Get Easier Because TCP Connection Is Just Like Checking The Protocol Version The Difference Is The `Packet Id` Is Now `0`
    ```
@@ -115,6 +121,7 @@ May Some Information Not Work/Different To Other Predator Version
    ```
    From That We Got 3 Device My Prediction Is Keyboar, Back Logo, And Mode Key.
 
+<a name="OpenRGB-DData"></a>
 2. Getting Device Data
    Here Things Might Be Little Complicated.
    - Getting Device Meta Data & Modes
@@ -283,9 +290,10 @@ May Some Information Not Work/Different To Other Predator Version
       Name: Mode Key LED 1
       ```
 
+<a name="OpenRGB-CColor"></a>
 3. Change Color
    After Looking On [OpenRGB Source Code](https://github.com/CalcProgrammer1/OpenRGB/blob/master/RGBController/RGBController.cpp) Looks Like We Need To Called Packet Id `1100` To Called `SetCutommode()`
-   ```
+   ```C
    void RGBController::SetCustomMode()
    {
       /*-----------------------------------------------------*\
