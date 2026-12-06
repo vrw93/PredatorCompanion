@@ -20,8 +20,33 @@ public class OpenRGBTest
             Console.WriteLine("====== Protocols HandShake =======");
             ProtocolsHandshake();
 
-            Console.WriteLine("======= Device Detail Info =======");
-            GetDeviceDetail();
+            Console.WriteLine("1. Device Data Read");
+            Console.WriteLine("2. Test Device");
+            Console.WriteLine("Select Operation: ");
+            int op = int.Parse(Console.ReadLine()!);
+
+            if (op == 1)
+            {
+                Console.WriteLine("======= Device Detail Info =======");
+                GetDeviceDetail();
+            }
+            else if(op == 2)
+            {
+                Console.WriteLine("0. Keyboard");
+                Console.WriteLine("1. Mode Key");
+                Console.WriteLine("2. Cover Logo");
+                Console.WriteLine("Select Operation: ");
+                int selectedDeviceId = int.Parse(Console.ReadLine()!);
+
+                if (selectedDeviceId < 0 || selectedDeviceId > 2)
+                    return;
+
+                TestDevice(selectedDeviceId);
+            }
+            else
+            {
+                Console.WriteLine("Op Not Found");
+            }
         }
         catch(Exception e)
         {
@@ -54,9 +79,9 @@ public class OpenRGBTest
         }
     }
 
-    private void SendPacket(int deviceId, int packetId, int payload = 4)
+    private void SendPacket(int deviceId, int packetId, byte[] payload = default)
     {
-        byte[] Header = new byte[20];
+        byte[] Header = new byte[16];
 
         if (stream is null)
             throw new ArgumentNullException("Stream Is Null FIXIT");
@@ -64,10 +89,66 @@ public class OpenRGBTest
         Encoding.ASCII.GetBytes("ORGB", Header.AsSpan(0, 4));
         BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(4, 4), deviceId);
         BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(8, 4), packetId);
-        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(12, 4), 4); //Its Was Payload Size All Along
-        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(16, 4), payload); //Payload
+        BinaryPrimitives.WriteInt32LittleEndian(Header.AsSpan(12, 4), payload?.Length ?? 0); //Its Was Payload Size All Along
 
         stream.Write(Header, 0, Header.Length);
+
+        if(payload?.Length > 0)
+        {
+            stream.Write(payload);
+        }
+    }
+
+    private void TestDevice(int _deviceId)
+    {
+        //Change Mode To Direct/Custom
+        SendPacket(
+            _deviceId,
+            1100
+        );
+        Console.WriteLine("==== Testing Single Led Update ====");
+
+        byte[] payload = new byte[8];
+        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(0, 4), 0);
+
+        payload[4] = 255; //red
+        payload[5] = 0; //green
+        payload[6] = 0; //blue
+        payload[7] = 0; //?
+
+        SendPacket(_deviceId, 1052, payload);
+
+        Thread.Sleep(2000);
+
+        Console.WriteLine("==== Testing Multi Led Update ====");
+
+        byte[] payload2 = new byte[22];
+        BinaryPrimitives.WriteInt32LittleEndian(payload2.AsSpan(0, 4), payload2.Length);
+        BinaryPrimitives.WriteInt16LittleEndian(payload2.AsSpan(4, 2), 4);
+
+        //led 1
+        payload2[6] = 0; //red
+        payload2[7] = 255; //green
+        payload2[8] = 0; //blue
+
+        //led 2
+        payload2[10] = 0; //red
+        payload2[11] = 0; //green
+        payload2[12] = 255; //blue
+
+        //led 3
+        payload2[14] = 255; //red
+        payload2[15] = 0; //green
+        payload2[16] = 0; //blue
+
+        //led 3
+        payload2[18] = 255; //red
+        payload2[19] = 0; //green
+        payload2[20] = 255; //blue
+
+        SendPacket(_deviceId, 1050, payload2);
+
+        
     }
 
     private void ProtocolsHandshake()
@@ -104,7 +185,11 @@ public class OpenRGBTest
             Console.WriteLine($"\n==================================");
             Console.WriteLine($"======= Reading Device {i} =========");
             Console.WriteLine($"==================================");
-            SendPacket(i, 1, 3);
+
+            byte[] payload = new byte[4];
+            BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(0, 4), 3);
+
+            SendPacket(i, 1, payload);
             byte[] header = new byte[16];
             stream.ReadExactly(header);
 

@@ -11,8 +11,9 @@ May Some Information Not Work/Different To Other Predator Version
 - [x] Check OpenRGB SDK
 ## Second Half[The SDK Testing]
 - [x] Get Device/Controller Count
-- [ ] Get Device/Controller Data
-- [ ] Try To Change The RGB Color(Might Need To See How Acer Implemented It)
+- [x] Get Device/Controller Data
+- [x] Try To Change The RGB Color
+- [ ] Test Simple Animation
 
 # Progress Statues
 ---
@@ -281,3 +282,49 @@ May Some Information Not Work/Different To Other Predator Version
       Total Leds: 1
       Name: Mode Key LED 1
       ```
+
+3. Change Color
+   After Looking On [OpenRGB Source Code](https://github.com/CalcProgrammer1/OpenRGB/blob/master/RGBController/RGBController.cpp) Looks Like We Need To Called Packet Id `1100` To Called `SetCutommode()`
+   ```
+   void RGBController::SetCustomMode()
+   {
+      /*-----------------------------------------------------*\
+      | Search the Controller's mode list for a suitable      |
+      | per-LED custom mode in the following order:           |
+      | 1.    Direct                                          |
+      | 2.    Custom                                          |
+      | 3.    Static                                          |
+      \*-----------------------------------------------------*/
+      #define NUM_CUSTOM_MODE_NAMES 3
+
+      const std::string custom_mode_names[] =
+      {
+         "Direct",
+         "Custom",
+         "Static"
+      };
+
+      for(unsigned int custom_mode_idx = 0; custom_mode_idx < NUM_CUSTOM_MODE_NAMES; custom_mode_idx++)
+      {
+         for(unsigned int mode_idx = 0; mode_idx < modes.size(); mode_idx++)
+         {
+               if((modes[mode_idx].name == custom_mode_names[custom_mode_idx])
+               && ((modes[mode_idx].color_mode == MODE_COLORS_PER_LED)
+               || (modes[mode_idx].color_mode == MODE_COLORS_MODE_SPECIFIC)))
+               {
+                  SetActiveMode(mode_idx);
+                  UpdateMode();
+                  return;
+               }
+         }
+      }
+   }
+   ```
+   After That We Can Called Packet Id `1050` For Multiple Led Update And `1052` For Single Led Update.
+   The Payload For Color Is 4 Byte Of Color Data 0-2 Is RGB In Order And 1 Byte Of Padding/Empty Byte.
+   ```C#
+   payload2[6] = 0; //red
+   payload2[7] = 255; //green
+   payload2[8] = 0; //blue
+   ```
+   The Result Is Great The Color On Keyboard And Cover Is Changeable But Mode Key Is Not, Still Unkown Why. [See The Code](/src/PC.CLI/OpenRGBTest.cs).
