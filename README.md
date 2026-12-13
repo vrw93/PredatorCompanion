@@ -5,9 +5,6 @@
   
 </div>
 
-> [!WARNING]
-> Project Slow Down Due Exam
-
 # Focus
 The App Currently Only Focusing On RGB Engine Only.
 
