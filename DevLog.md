@@ -414,14 +414,14 @@ Current Apps Structure:
 ```
 PredatorCompanions/
 ├── Core
-    └── Models
-        └── RgbColor
+│   └── Models
+│       └── RgbColor
 ├── API
-    └── ORGBLightConnectionHandler
-    └── Get Device Data
+│   └── ORGBLightConnectionHandler
+│   └── Get Device Data
 ├── Module
-    └── RGB
-         └── Engine
+│   └── RGB
+│        └── Engine
 ├── Apps
     └── CLI
 ```
