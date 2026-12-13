@@ -14,10 +14,10 @@ May Some Information Not Work/Different To Other Predator Version
 - [x] [Get Device/Controller Data](#OpenRGB-DData)
 - [x] [Try To Change The RGB Color](#OpenRGB-CColor)
 - [x] [Test Simple Animation](#OpenRGB-Anim)
-## Third Half[The Core]
-- [ ] Build Core Program
-- [ ] Make Send Packet Helper
-- [ ] Make Simple RGB Engine
+## [Third Half[The Core]](#Third-Half)
+- [~] Build Core Program
+- [~] Make Send Packet Helper
+- [~] Make Simple RGB Engine
 - [ ] Make Simple Interface Using CLI
 - [ ] Make Custom RGB Animation
 ## Fourth Half[The UI]
@@ -343,7 +343,7 @@ May Some Information Not Work/Different To Other Predator Version
    payload2[7] = 255; //green
    payload2[8] = 0; //blue
    ```
-   The Result Is Great The Color On Keyboard And Cover Is Changeable But Mode Key Is Not, Still Unkown Why. [See The Code](/src/PC.CLI/OpenRGBTest.cs).
+   The Result Is Great The Color On Keyboard And Cover Is Changeable ~But Mode Key Is Not, Still Unkown Why~ (Resolve By It Self IDK How). [See The Code](/src/PC.CLI/OpenRGBTest.cs).
 
 <a name="OpenRGB-Anim"></a>
 4. Animation
@@ -402,3 +402,26 @@ May Some Information Not Work/Different To Other Predator Version
 
    SendPacket(_deviceId, 1050, payload4);
    ```
+
+<a name="Third-Half"></a>
+## Third Half
+Building The Apps.
+Firstly I Want To Make It CLI Only For The First Built So I Can Check Everything Is Running Like It Should Be Then After That Then I Will Built A GUI For It. Before Even Making The Interface I Want To Make Core API Etc First.
+Current Apps Structure:
+> [!IMPORTANT]
+> Subject To Change.
+
+```
+PredatorCompanions/
+├── Core
+    └── Models
+        └── RgbColor
+├── API
+    └── ORGBLightConnectionHandler
+    └── Get Device Data
+├── Module
+    └── RGB
+         └── Engine
+├── Apps
+    └── CLI
+```
