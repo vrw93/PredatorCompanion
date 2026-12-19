@@ -150,8 +150,59 @@ public class OpenRGBTest
 
         Thread.Sleep(2000);
 
+        Console.WriteLine("==== Testing Multi(1) Led Update ====");
+
+        byte[] payload9 = new byte[9];
+        BinaryPrimitives.WriteInt32LittleEndian(payload9.AsSpan(0, 4), payload9.Length);
+        BinaryPrimitives.WriteInt16LittleEndian(payload9.AsSpan(4, 2), 1);
+
+        //led 1
+        payload9[6] = 255; //red
+        payload9[7] = 0; //green
+        payload9[8] = 255; //blue
+
+        SendPacket(_deviceId, 1050, payload9);
+
+        Thread.Sleep(2000);
+
         //Animation
         Console.WriteLine("==== Testing Simple Led Animation ====");
+
+        for (int i = 0; i < 5; i++)
+        {
+            byte[] payload5 = new byte[8];
+            BinaryPrimitives.WriteInt32LittleEndian(payload5.AsSpan(0, 4), 0);
+
+            payload5[4] = 255;
+            payload5[5] = 0;
+            payload5[6] = 0;
+
+            SendPacket(_deviceId, 1052, payload5);
+
+            Thread.Sleep(1000);
+
+            byte[] payload6 = new byte[8];
+            BinaryPrimitives.WriteInt32LittleEndian(payload6.AsSpan(0, 4), 0);
+
+            payload6[4] = 0;
+            payload6[5] = 255;
+            payload6[6] = 0;
+
+            SendPacket(_deviceId, 1052, payload6);
+
+            Thread.Sleep(1000);
+
+            byte[] payload7 = new byte[8];
+            BinaryPrimitives.WriteInt32LittleEndian(payload7.AsSpan(0, 4), 0);
+
+            payload7[4] = 0;
+            payload7[5] = 0;
+            payload7[6] = 255;
+
+            SendPacket(_deviceId, 1052, payload7);
+
+            Thread.Sleep(1000);
+        }
 
         int multipler = 0;
         for(int i = 0; i < 50; i++)

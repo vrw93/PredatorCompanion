@@ -1,5 +1,8 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/PC.API.RGB/PC.API.RGB.csproj" />
     <Project Path="src/PC.CLI/PC.CLI.csproj" />
+    <Project Path="src/PC.Core/PC.Core.csproj" />
+    <Project Path="src/PC.Modules.RGB/PC.Modules.RGB.csproj" />
   </Folder>
 </Solution>

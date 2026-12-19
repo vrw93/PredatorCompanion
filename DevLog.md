@@ -407,6 +407,8 @@ May Some Information Not Work/Different To Other Predator Version
 ## Third Half
 Building The Apps.
 Firstly I Want To Make It CLI Only For The First Built So I Can Check Everything Is Running Like It Should Be Then After That Then I Will Built A GUI For It. Before Even Making The Interface I Want To Make Core API Etc First.
+
+
 Current Apps Structure:
 > [!IMPORTANT]
 > Subject To Change.
@@ -416,12 +418,14 @@ PredatorCompanions/
 ├── Core
 │   └── Models
 │       └── RgbColor
-├── API
+├── API.RGB
 │   └── ORGBLightConnectionHandler
 │   └── Get Device Data
-├── Module
-│   └── RGB
-│        └── Engine
+├── Module.RGB
+│   └── Engine
 ├── Apps
     └── CLI
 ```
+
+1. Module.RGB Engine
+I Want To Make It Only As RGB Animation, Thats Mean It Need Loop So I Need To Search How To Eficiently Loop This. I Found That The Efficient & Correct Way Is Using [`Periodic Timer`](https://learn.microsoft.com/en-us/dotnet/api/system.threading.periodictimer?view=net-11.0) Its A Async Class So I Need To Learn How [Async](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/) Work In C# Dotnet.
