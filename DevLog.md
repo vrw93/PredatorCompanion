@@ -429,3 +429,4 @@ PredatorCompanions/
 
 1. Module.RGB Engine
 I Want To Make It Only As RGB Animation, Thats Mean It Need Loop So I Need To Search How To Eficiently Loop This. I Found That The Efficient & Correct Way Is Using [`Periodic Timer`](https://learn.microsoft.com/en-us/dotnet/api/system.threading.periodictimer?view=net-11.0) Its A Async Class So I Need To Learn How [Async](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/) Work In C# Dotnet.
+After  Learning That I Came Up With Simple [RGB Engine](src/PC.Modules.RGB/Engine.cs) That Cyle Through A Array Of Color Buffer.
