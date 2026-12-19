@@ -420,7 +420,8 @@ PredatorCompanions/
 │       └── RgbColor
 ├── API.RGB
 │   └── ORGBLightConnectionHandler
-│   └── Get Device Data
+│   └── ORGBClient
+│   └── ORGBDeviceHandler
 ├── Module.RGB
 │   └── Engine
 ├── Apps
@@ -428,5 +429,61 @@ PredatorCompanions/
 ```
 
 1. Module.RGB Engine
-I Want To Make It Only As RGB Animation, Thats Mean It Need Loop So I Need To Search How To Eficiently Loop This. I Found That The Efficient & Correct Way Is Using [`Periodic Timer`](https://learn.microsoft.com/en-us/dotnet/api/system.threading.periodictimer?view=net-11.0) Its A Async Class So I Need To Learn How [Async](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/) Work In C# Dotnet.
-After  Learning That I Came Up With Simple [RGB Engine](src/PC.Modules.RGB/Engine.cs) That Cyle Through A Array Of Color Buffer.
+   I Want To Make It Only As RGB Animation, Thats Mean It Need Loop So I Need To Search How To Eficiently Loop This. I Found That The Efficient & Correct Way Is Using [`Periodic Timer`](https://learn.microsoft.com/en-us/dotnet/api/system.threading.periodictimer?view=net-11.0) Its A Async Class So I Need To Learn How [Async](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/) Work In C# Dotnet.
+   After  Learning That I Came Up With Simple [RGB Engine](src/PC.Modules.RGB/Engine.cs) That Cyle Through A Array Of Color Buffer.
+
+2. Now Lets Make The Engine Actually Update The Leds.
+   In My Mind I Would Make A Function Helper Name UpdateLedHandler So Modules Doesn't Know About How The TCP Packet Is Send To ORGB Server It Just Know To Called UpdateLedHandler. But I Realize That It Might Be Better If I Add Constructor To [Engine.cs](src/PC.Modules.RGB/Engine.cs) And New `ORGClient` And `ORGBDeviceHandler` As Entry Point For The Other Classes.
+   Now I Just Notice That We Still Didn't Had `RGBColor Codecs`, And I Also Forget To Insert Stackalloc Change Notice From Before Using Plain Byte. Basicly I Came Across StackAlloc When I Trying To Search How To Use Array Efficiently Becase Array Is A Heap AKA Objects So It Caught GC And Found [StackAlloc](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/stackalloc).
+   Im Adding New `DecodeRgbColors` function to ORGBDeviceHandler To Decode The RgbColor Class Into ORGB Byte Format.
+
+
+   Current Code For Engine.cs
+   ```
+   using System;
+   using PC.Core.Models;
+   using PC.API.RGB;
+
+   namespace PC.Modules.RGB;
+
+   public class RgbEngine
+   {
+      private ORGBClient client;
+
+      public RgbEngine(ORGBClient _client)
+      {
+         client = _client;
+      }
+
+      public async Task wave(int ledLen, float speed)
+      {
+         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(speed));
+
+         RgbColor[] colorBuffer =
+         {
+               new(255,0,0),
+               new(0,255,0),
+               new(0,0,255),
+               new(255,0,255)
+         };
+
+         var leds = new RgbColor[ledLen];
+         int step = 0;
+         while(true)
+         {
+               for(int i = 0; i < ledLen; i++)
+               {
+                  int idx = (i + step) % colorBuffer.Length;
+
+                  leds[i] = colorBuffer[idx];
+                  //Console.WriteLine($"[{i}] ({leds[i].R},{leds[i].G},{leds[i].B})");
+               }
+
+               Console.WriteLine($"Step = {step}");
+               step = (step + 1) % colorBuffer.Length;
+               client.DeviceHandler.UpdateLeds(0, leds);
+               await timer.WaitForNextTickAsync();
+         }
+      }
+   }
+   ```

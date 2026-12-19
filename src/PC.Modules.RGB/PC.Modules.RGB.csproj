@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PC.Core\PC.Core.csproj" />
+    <ProjectReference Include="..\PC.API.RGB\PC.API.RGB.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

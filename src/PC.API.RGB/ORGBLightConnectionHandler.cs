@@ -13,7 +13,7 @@ public class ORGBLightConnectionHandler
     /// <summary>
     /// Still Ask? Aight. Start TCP Connection To Open RGB Server
     /// </summary>
-    private void TCPConnectionStart()
+    internal void TCPConnectionStart()
     {
         string host = "127.0.0.1";
         Int32 port = 6742;
@@ -44,7 +44,7 @@ public class ORGBLightConnectionHandler
     /// <param name="deviceId">Id For RGB Device</param>
     /// <param name="packetId">Packet Id From Docs</param>
     /// <param name="payload">Optional Byte</param>
-    private void SendPacket(int deviceId, int packetId, ReadOnlySpan<byte> payload = default)
+    internal void SendPacket(int deviceId, int packetId, ReadOnlySpan<byte> payload = default)
     {
         if (stream is null)
             throw new ArgumentNullException("Stream Is Null FIX IT");
@@ -57,10 +57,12 @@ public class ORGBLightConnectionHandler
         BinaryPrimitives.WriteInt32LittleEndian(Header.Slice(12, 4), payload.Length);
 
         stream.Write(Header);
+        Console.WriteLine($"Send Packet Of Packet Id {packetId}");
 
         if (!payload.IsEmpty)
         {
             stream.Write(payload);
+            Console.WriteLine($"Send Payload Of Packet Id {packetId}");
         }
     }
 }
