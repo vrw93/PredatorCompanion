@@ -43,7 +43,7 @@ Project Starting [See](DevLog.md) For More Info.
 * IDE: Visual Studio Community 2026
 
 # Support
-If You Find This Project Useful, Considering TO Giving A Star ⭐
+If You Find This Project Useful, Considering To Giving A Star ⭐
 
 # LICENSE
 This Project Is Under [MIT LICENSE](LICENSE)
