@@ -28,10 +28,10 @@ Project Starting [See](DevLog.md) For More Info.
 - [x] [Get Device/Controller Data](/DevLog.md#OpenRGB-DData)
 - [x] [Try To Change The RGB Color](/DevLog.md#OpenRGB-CColor)
 - [x] [Test Simple Animation](/DevLog.md#OpenRGB-Anim)
-## Third Half[The Core]
-- [ ] Build Core Program
-- [ ] Make Send Packet Helper
-- [ ] Make Simple RGB Engine
+## [Third Half[The Core]](/DevLog.md#Third-Half)
+- [~] Build Core Program
+- [~] Make Send Packet Helper
+- [~] Make Simple RGB Engine
 - [ ] Make Simple Interface Using CLI
 - [ ] Make Custom RGB Animation
 ## Fourth Half[The UI]
