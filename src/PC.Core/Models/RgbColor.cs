@@ -2,7 +2,7 @@
 
 namespace PC.Core.Models;
 
-public class RgbColor
+public readonly struct RgbColor
 {
     public byte R { get; }
     public byte G { get; }
