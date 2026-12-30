@@ -28,22 +28,34 @@ public class AnimationEngine
             MathF.Abs(a.B - b.B) <= threshold;
     }
 
-    public async Task Fading(
-        int ledLen, float speed, float d, FloatColor[] currentColor, RgbColor[] nextColor
+    /// <summary>
+    /// Fading Function To Make Blending Animation
+    /// </summary>
+    /// <param name="ledLen">Len Led</param>
+    /// <param name="d">Damper</param>
+    /// <param name="currentColor">Current Array Of Color</param>
+    /// <param name="nextColor">Next Array Of Color</param>
+    /// <param name="type">Easing Type</param>
+    /// <returns>FloatColor</returns>
+    /// <exception cref="ArgumentOutOfRangeException"></exception>
+    public FloatColor[] Fading(
+        int ledLen, float d, FloatColor[] currentColor, RgbColor[] nextColor, EasingType type
         )
     {
-        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(speed));
-        using var cts = new CancellationTokenSource();
-
         if (currentColor.Length != ledLen || nextColor.Length != ledLen)
             throw new ArgumentOutOfRangeException("Current Color Or Next Color Length Is Not Same As LedLen");
 
-        RgbColor[] result = new RgbColor[ledLen];
+        FloatColor[] result = new FloatColor[ledLen];
+        float t = EasingFunction.GetProgressValue(type, d);
 
         for(int i = 0; i < (currentColor.Length - 1); i++)
         {
-            
+            result[i].R = currentColor[i].R + (nextColor[i].R - currentColor[i].R) * t;
+            result[i].G = currentColor[i].G + (nextColor[i].G - currentColor[i].G) * t;
+            result[i].B = currentColor[i].B + (nextColor[i].B - currentColor[i].B) * t;
         }
+
+        return result;
     }
 
     // OLD EXPERIMENTAL
