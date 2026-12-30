@@ -2,6 +2,7 @@
 using PC.Core.Models;
 using PC.API.RGB;
 using PC.Core.Math;
+using PC.Modules.RGB.Enum;
 
 namespace PC.Modules.RGB;
 
@@ -58,8 +59,39 @@ public class AnimationEngine
         return result;
     }
 
+    public RgbColor[] Wave(
+        int ledLen, int offset, RgbColor[] colorBuffer, AnimationDirection direction
+        )
+    {
+        RgbColor[] result = new RgbColor[ledLen];
+
+        switch (direction)
+        {
+            case AnimationDirection.left:
+                for(int i = (ledLen - 1); i >= 0; i--)
+                {
+                    int idx = (i - offset) % colorBuffer.Length;
+                    result[i] = colorBuffer[idx];
+                }
+
+                return result;
+
+            case AnimationDirection.right:
+                for(int i = 0; i < ledLen; i++)
+                {
+                    int idx = (i + offset) % colorBuffer.Length;
+                    result[i] = colorBuffer[idx];
+                }
+
+                return result;
+
+            default:
+                throw new ArgumentOutOfRangeException(nameof(direction), direction, $"There Are No {direction} Or Its Not Valid");
+        }
+    }
+
     // OLD EXPERIMENTAL
-    public async Task Wave(int ledLen, float speed, RgbColor[] colorBuffer, int step = 0)
+    public async Task OWave(int ledLen, float speed, RgbColor[] colorBuffer, int step = 0)
     {
         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(speed));
         using var cts = new CancellationTokenSource();

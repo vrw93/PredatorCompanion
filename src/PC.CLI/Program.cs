@@ -32,7 +32,7 @@ while (true)
                 new(0,255,0),
                 new(0,0,255)
             };
-            await rgbEngine.Wave(4, 0.2f, colorBuffer);
+            await rgbEngine.OWave(4, 0.2f, colorBuffer);
         }
         catch(Exception e)
         {
