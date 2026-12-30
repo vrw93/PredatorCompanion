@@ -32,7 +32,7 @@ Project Starting [See](DevLog.md) For More Info.
 - [~] Build Core Program
 - [~] Make Send Packet Helper
 - [~] Make Simple RGB Engine
-- [ ] Make Simple Interface Using CLI
+- [~] Make Simple Interface Using CLI
 - [ ] Make Custom RGB Animation
 ## Fourth Half[The UI]
 - [ ] Make GUI

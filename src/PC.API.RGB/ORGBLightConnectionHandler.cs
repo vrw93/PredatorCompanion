@@ -57,12 +57,12 @@ public class ORGBLightConnectionHandler
         BinaryPrimitives.WriteInt32LittleEndian(Header.Slice(12, 4), payload.Length);
 
         stream.Write(Header);
-        Console.WriteLine($"Send Packet Of Packet Id {packetId}");
+        //Console.WriteLine($"Send Packet Of Packet Id {packetId}");
 
         if (!payload.IsEmpty)
         {
             stream.Write(payload);
-            Console.WriteLine($"Send Payload Of Packet Id {packetId}");
+            //Console.WriteLine($"Send Payload Of Packet Id {packetId}");
         }
     }
 }

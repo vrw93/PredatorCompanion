@@ -18,7 +18,7 @@ May Some Information Not Work/Different To Other Predator Version
 - [~] Build Core Program
 - [~] Make Send Packet Helper
 - [~] Make Simple RGB Engine
-- [ ] Make Simple Interface Using CLI
+- [~] Make Simple Interface Using CLI
 - [ ] Make Custom RGB Animation
 ## Fourth Half[The UI]
 - [ ] Make GUI
@@ -423,7 +423,8 @@ PredatorCompanions/
 │   └── ORGBClient
 │   └── ORGBDeviceHandler
 ├── Module.RGB
-│   └── Engine
+│   └── Animation Engine
+│   └── Color Engine
 ├── Apps
     └── CLI
 ```
@@ -487,3 +488,5 @@ PredatorCompanions/
       }
    }
    ```
+   Now I Just Need To Add More Animation & Customization.
+   I Change The Engine Architecture Instead Of Making Bunch Of Function Now I Divide It To 2. The Animation It Self And The Color.
