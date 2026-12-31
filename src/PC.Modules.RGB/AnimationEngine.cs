@@ -16,7 +16,7 @@ public class AnimationEngine
     }
 
     /// <summary>
-    /// Checking If A FloatColor And RgbColor Is Close Enough With A Threshold
+    /// Checking If A FloatColor And RgbColor Is Close Enough With A Threshold [Despracated]
     /// </summary>
     /// <param name="a">Float Color</param>
     /// <param name="b">Rgb Color</param>
@@ -30,17 +30,18 @@ public class AnimationEngine
     }
 
     /// <summary>
-    /// Fading Function To Make Blending Animation
+    /// Fading Function
     /// </summary>
-    /// <param name="ledLen">Len Led</param>
-    /// <param name="d">Damper</param>
-    /// <param name="currentColor">Current Array Of Color</param>
-    /// <param name="nextColor">Next Array Of Color</param>
+    /// <param name="ledLen">Led Count</param>
+    /// <param name="d">Proggress</param>
+    /// <param name="currentColor">Current Rgb Val</param>
+    /// <param name="nextColor">Target Rgb Val</param>
     /// <param name="type">Easing Type</param>
-    /// <returns>FloatColor</returns>
+    /// <param name="threshold">Easing Threshold</param>
+    /// <returns>FloatRgb</returns>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
     public FloatColor[] Fading(
-        int ledLen, float d, FloatColor[] currentColor, RgbColor[] nextColor, EasingType type
+        int ledLen, float d, RgbColor[] currentColor, RgbColor[] nextColor, EasingType type, float threshold
         )
     {
         if (currentColor.Length != ledLen || nextColor.Length != ledLen)
@@ -49,7 +50,7 @@ public class AnimationEngine
         FloatColor[] result = new FloatColor[ledLen];
         float t = EasingFunction.GetProgressValue(type, d);
 
-        for(int i = 0; i < (currentColor.Length - 1); i++)
+        for(int i = 0; i < currentColor.Length; i++)
         {
             result[i].R = currentColor[i].R + (nextColor[i].R - currentColor[i].R) * t;
             result[i].G = currentColor[i].G + (nextColor[i].G - currentColor[i].G) * t;
@@ -59,6 +60,15 @@ public class AnimationEngine
         return result;
     }
 
+    /// <summary>
+    /// Wave Function To Make Wave Animation
+    /// </summary>
+    /// <param name="ledLen">Len Led</param>
+    /// <param name="offset">Offset Wave Value</param>
+    /// <param name="colorBuffer">Color Buffer</param>
+    /// <param name="direction">Wave Direction</param>
+    /// <returns>RgbColor</returns>
+    /// <exception cref="ArgumentOutOfRangeException"></exception>
     public RgbColor[] Wave(
         int ledLen, int offset, RgbColor[] colorBuffer, AnimationDirection direction
         )
